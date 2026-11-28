@@ -16,6 +16,7 @@
 body{margin:0;background:#210B0F}
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
+.tpl-f:hover img{transform:scale(1.04)}
 .sheet{max-width:1360px;margin:0 auto;background:#EFEFEF;position:relative;overflow:hidden}
 .cap{font-family:Heebo,sans-serif;font-size:11px;letter-spacing:.16em;font-weight:400}
 .mc{font-family:Marcellus,serif;letter-spacing:.14em;direction:ltr}
@@ -32,7 +33,7 @@ a{color:inherit;text-decoration:none}
 .gap{height:clamp(20px,3vw,44px)}
 @media (max-width:860px){.hide-m{display:none !important}
 .m-nav{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;white-space:nowrap;gap:22px !important;padding-inline:18px !important}
-.tpl{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.tpl{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:18px !important}.tpl-f{margin-top:0 !important}.tpl-f:nth-child(even){margin-top:40px !important}.tpl-s{font-size:52px !important;bottom:auto !important;top:-30px !important;left:6px !important}
 .who{min-height:0 !important}.who-ph{flex:1 1 50% !important;min-height:240px !important}.who-box{position:relative !important;top:auto !important;left:auto !important;transform:none !important;width:100% !important;flex:1 1 100%}
 .vals{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vals>div>div:last-child{padding:14px 12px 26px !important}
 .proc{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:36px 12px !important}
@@ -68,11 +69,14 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="position: relative; padding: clamp(56px,7vw,96px) 20px clamp(64px,8vw,110px); text-align: center">
 <h1 class="mc" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">TAMAR.SO אקדמיה לניהול סושיאל</h1>
-<div class="tpl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 1080px; margin: 0 auto">
-<img src="assets/p01.jpg" alt="מאחורי הקלעים, שמלה" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
-<img src="assets/p02.jpg" alt="רגע מאחורי הקלעים" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
-<img src="assets/p08.jpg" alt="הפקת איפור" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
-<img src="assets/p10.jpg" alt="הפקת בושם" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
+<div style="position: relative; max-width: 1080px; margin: 0 auto">
+<div class="tpl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px,1.6vw,22px); align-items: start">
+<figure class="tpl-f" style="margin: 0px 0 0; position: relative"><div style="overflow: hidden"><img src="assets/p01.jpg" alt="מאחורי הקלעים, שמלה" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 25%; display: block; transition: transform .6s ease"></div><figcaption class="mc" style="margin-top: 10px; font-size: 10px; color: #6B6466; text-align: right">01 · BACKSTAGE</figcaption></figure>
+<figure class="tpl-f" style="margin: 72px 0 0; position: relative"><div style="overflow: hidden"><img src="assets/p02.jpg" alt="רגע מאחורי הקלעים" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 25%; display: block; transition: transform .6s ease"></div><figcaption class="mc" style="margin-top: 10px; font-size: 10px; color: #6B6466; text-align: right">02 · ON SET</figcaption></figure>
+<figure class="tpl-f" style="margin: 24px 0 0; position: relative"><div style="overflow: hidden"><img src="assets/p08.jpg" alt="הפקת איפור" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .6s ease"></div><figcaption class="mc" style="margin-top: 10px; font-size: 10px; color: #6B6466; text-align: right">03 · BEAUTY</figcaption></figure>
+<figure class="tpl-f" style="margin: 96px 0 0; position: relative"><div style="overflow: hidden"><img src="assets/p10.jpg" alt="הפקת בושם" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .6s ease"></div><figcaption class="mc" style="margin-top: 10px; font-size: 10px; color: #6B6466; text-align: right">04 · FRAGRANCE</figcaption></figure>
+</div>
+<p class="scr tpl-s" aria-hidden="true" style="position: absolute; left: -1%; bottom: 12%; margin: 0; font-size: clamp(56px,7vw,110px); color: #2E0003; pointer-events: none; z-index: 2; text-shadow: 0 0 18px rgba(239,239,239,.9)">moments</p>
 </div>
 <p class="txt" style="margin: 26px auto 30px; max-width: 460px; font-size: 15px">אקדמיה לניהול סושיאל ויצירת תוכן. אנחנו מכשירות מנהלות סושיאל ויוצרות תוכן, והבוגרות שלנו מפיקות למותגים תוכן ברמה שלא מתפשרת.</p>
 <a href="#contact" class="cap" style="border-bottom: 1px solid currentColor; padding-bottom: 4px; color: #2E0003">לשיתוף פעולה ←</a>
