@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
 .gap{height:clamp(20px,3vw,44px)}
 @media (max-width:860px){.hide-m{display:none !important}
 .m-nav{flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;white-space:nowrap;gap:22px !important;padding-inline:18px !important}
-.tpl{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;padding-bottom:6px}.tpl>img{flex:0 0 42% !important}
+.tpl{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 .who{min-height:0 !important}.who-ph{flex:1 1 50% !important;min-height:240px !important}.who-box{position:relative !important;top:auto !important;left:auto !important;transform:none !important;width:100% !important;flex:1 1 100%}
 .vals{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.vals>div>div:last-child{padding:14px 12px 26px !important}
 .proc{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:36px 12px !important}
@@ -68,11 +68,11 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="position: relative; padding: clamp(56px,7vw,96px) 20px clamp(64px,8vw,110px); text-align: center">
 <h1 class="mc" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">TAMAR.SO אקדמיה לניהול סושיאל</h1>
-<div class="tpl" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; max-width: 1080px; margin: 0 auto">
-<img src="assets/p01.jpg" alt="מאחורי הקלעים, שמלה" style="flex: 1 1 150px; min-width: 0; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
-<img src="assets/p02.jpg" alt="רגע מאחורי הקלעים" style="width: 274px; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 100%; display: block; height: 378px"><img src="assets/p08.jpg" alt="הפקת איפור" style="flex: 1.2 1 170px; min-width: 0; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 96.2253%; display: block; width: 227px; height: 371px">
-
-<img src="assets/p10.jpg" alt="הפקת בושם" style="flex: 1 1 150px; min-width: 0; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
+<div class="tpl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 1080px; margin: 0 auto">
+<img src="assets/p01.jpg" alt="מאחורי הקלעים, שמלה" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
+<img src="assets/p02.jpg" alt="רגע מאחורי הקלעים" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
+<img src="assets/p08.jpg" alt="הפקת איפור" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
+<img src="assets/p10.jpg" alt="הפקת בושם" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; display: block">
 </div>
 <p class="txt" style="margin: 26px auto 30px; max-width: 460px; font-size: 15px">אקדמיה לניהול סושיאל ויצירת תוכן. אנחנו מכשירות מנהלות סושיאל ויוצרות תוכן, והבוגרות שלנו מפיקות למותגים תוכן ברמה שלא מתפשרת.</p>
 <a href="#contact" class="cap" style="border-bottom: 1px solid currentColor; padding-bottom: 4px; color: #2E0003">לשיתוף פעולה ←</a>
