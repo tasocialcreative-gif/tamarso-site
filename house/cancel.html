@@ -102,6 +102,7 @@ footer{text-align:center;font-size:13px;color:#6B6466;padding:0 20px 40px}
 <script>
 (function(){
   var TO='ta.social.creative@gmail.com';
+  var SHEET='https://script.google.com/macros/s/AKfycbyiOCTAmDZGs7OmISb28E0xnZo3xtOyu5pGgAAnCD3wcZwn8PRPM3yeXa5IYqhwfv2T/exec';
   var f=document.getElementById('cf'),err=document.getElementById('err'),sb=document.getElementById('sb');
   f.addEventListener('change',function(e){
     if(e.target.name==='type'){
@@ -122,16 +123,11 @@ footer{text-align:center;font-size:13px;color:#6B6466;padding:0 20px 40px}
     var when=now.toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
     var type=d.get('type');
     var body={
-      'מספר בקשה':ref,'מועד הבקשה':when,'שם':name,'טלפון':phone,email:email,'מסלול':d.get('track'),'סוג ביטול':type,'סיבה':d.get('reason')||'-',
-      _subject:'בקשת ביטול מנוי '+ref+' · '+name,
-      _template:'table',_captcha:'false',
-      _autoresponse:'היי '+name+', קיבלנו את בקשת הביטול שלך ('+type+') ב-'+when+'. מספר הבקשה: '+ref+'. נטפל בה ונעדכן אותך, והחיוב ייפסק לא יאוחר מ-3 ימי עסקים. TAMAR.SO HOUSE'
+      'מספר בקשה':ref,'מועד הבקשה':when,'שם':name,'טלפון':phone,email:email,'מסלול':d.get('track'),'סוג ביטול':type,'סיבה':d.get('reason')||'-'
     };
-    var SHEET='https://script.google.com/macros/s/AKfycbyiOCTAmDZGs7OmISb28E0xnZo3xtOyu5pGgAAnCD3wcZwn8PRPM3yeXa5IYqhwfv2T/exec';
-    if(SHEET){var r={_form:'cancel'};Object.keys(body).forEach(function(k){if(k.charAt(0)!=='_')r[k]=body[k]});fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)}).catch(function(){});}
     sb.disabled=true;sb.textContent='שולחת...';
-    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
-      .then(function(r){if(!r.ok)throw 0;return r.json()})
+    var r={_form:'cancel'};Object.keys(body).forEach(function(k){if(k.charAt(0)!=='_')r[k]=body[k]});
+    fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)})
       .then(function(){
         f.style.display='none';
         document.getElementById('dmsg').textContent=type.indexOf('14')>-1

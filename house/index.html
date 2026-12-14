@@ -356,13 +356,11 @@ function next(){var s=Q[cur];
 var SHEET='https://script.google.com/macros/s/AKfycbyiOCTAmDZGs7OmISb28E0xnZo3xtOyu5pGgAAnCD3wcZwn8PRPM3yeXa5IYqhwfv2T/exec';
 function send(){try{
  var L={name:'שם',ig:'אינסטגרם',age:'גיל',city:'עיר',address:'כתובת',role:'מה הכי מתאר אותך',interests:'תחומי עניין',clients:'לקוחות פעילים',challenge:'האתגר הגדול',goal:'בעוד חצי שנה',phone:'טלפון',email:'email',track:'מסלול'};
- var d={_subject:'בקשת הצטרפות '+(A.track||'')+' · '+(A.name||''),_template:'table',_captcha:'false',
-  _autoresponse:'היי '+(A.name||'')+', קיבלנו את בקשת ההצטרפות שלך ל-TAMAR.SO HOUSE (מסלול '+(A.track||'')+'). נעבור עליה ונחזור אלייך במייל תוך 3 ימי עסקים. החיוב יתחיל רק אחרי אישור הבקשה. TAMAR.SO HOUSE'};
+ var d={};
  Object.keys(L).forEach(function(k){var v=A[k];if(v===undefined||v===null)return;if(Array.isArray(v))v=v.join(', ');d[L[k]]=String(v)});
  d['מועד הבקשה']=new Date().toLocaleString('he-IL');
  d['אישור תקנון']='אישרה את התקנון ותנאי המנוי, ואת החברות לחצי שנה ב-6 תשלומים (גרסת דצמבר 2026)';
  if(SHEET){var r={_form:'join'};Object.keys(d).forEach(function(k){if(k.charAt(0)!=='_')r[k]=d[k]});fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)}).catch(function(){});}
- fetch('https://formsubmit.co/ajax/ta.social.creative@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).catch(function(){});
 }catch(e){}}
 var PAY={MEMBER:'https://pay.sumit.co.il/qqicun/19g3svt/19g3svu/payment/',VIP:'https://pay.sumit.co.il/qqicun/19g3smo/19g3smp/payment/'};
 function done(){el('qbar').style.width='100%';el('qstep').textContent='LAST STEP';el('qq').textContent='בחרי את המסלול שלך';el('qsub').textContent='חברות לחצי שנה ב-6 תשלומים חודשיים. בסוף התקופה את בוחרת אם להמשיך או לבטל בלחיצת כפתור.';el('qsub').hidden=false;el('qnext').style.display='none';el('qback').style.visibility='visible';cur=Q.length;
