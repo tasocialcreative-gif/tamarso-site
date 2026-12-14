@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ביטול מנוי · TAMAR.SO HOUSE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Heebo:wght@300;400;500;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #6E0F14;outline-offset:3px;box-shadow:0 0 0 5px #fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,sans-serif;color:#2E0003;background:#FBF6F4}
+a{color:inherit}
+.mc{font-family:Marcellus,serif;letter-spacing:.2em;direction:ltr}
+.top{background:radial-gradient(80% 140% at 30% 40%,#7A1A22 0%,#4A0509 55%,#2E0003 100%);color:#fff;text-align:center;padding:54px 20px 120px}
+.top .logo{font-size:15px;color:#F3D9DC;text-decoration:none}
+.top h1{font-weight:800;font-size:clamp(30px,5vw,44px);margin:26px 0 10px}
+.top p{margin:0 auto;max-width:520px;font-size:16px;line-height:1.8;color:rgba(255,255,255,.78)}
+.box{max-width:640px;margin:-80px auto 60px;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(46,0,3,.10);padding:clamp(26px,5vw,44px)}
+.lbl{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
+.f{margin:0 0 20px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid rgba(110,15,20,.22);border-radius:10px;background:#fff;color:#2E0003}
+input:focus,textarea:focus{outline:none;border-color:#6E0F14}
+textarea{min-height:86px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;gap:10px}
+.chip{flex:1}
+.chip input{position:absolute;opacity:0}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #6E0F14;border-radius:999px;font-family:Marcellus,serif;letter-spacing:.14em;cursor:pointer;color:#6E0F14}
+.chip input:checked+span{background:#6E0F14;color:#fff}
+.chip input:focus-visible+span{outline:2px solid #E9C9CC;outline-offset:2px}
+.opt{display:block;position:relative;border:1.5px solid rgba(110,15,20,.22);border-radius:14px;padding:16px 50px 16px 16px;margin:0 0 10px;cursor:pointer;line-height:1.6}
+.opt input{position:absolute;right:18px;top:20px;accent-color:#6E0F14;width:18px;height:18px}
+.opt b{display:block;font-size:15px}
+.opt small{display:block;font-size:13.5px;color:#6B6466}
+.opt:has(input:checked){border-color:#6E0F14;background:#FBF1F2}
+.note{display:none;background:#FBF1F2;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;margin:4px 0 20px}
+.note.on{display:block}
+.btn{width:100%;min-height:54px;border:0;border-radius:10px;background:#6E0F14;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.err{color:#B3261E;font-size:14px;min-height:20px;margin:10px 0 0;text-align:center}
+.fine{font-size:13px;color:#6B6466;line-height:1.7;margin:18px 0 0;text-align:center}
+.done{display:none;text-align:center;padding:10px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#FBF1F2;color:#6E0F14;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px}
+.done h2{font-weight:800;color:#6E0F14;margin:0 0 12px;font-size:26px}
+.done p{line-height:1.8;margin:0 0 8px}
+.ref{display:inline-block;margin:10px 0 0;padding:8px 16px;border-radius:999px;background:#FBF1F2;font-weight:700;direction:ltr}
+footer{text-align:center;font-size:13px;color:#6B6466;padding:0 20px 40px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.box{margin:-80px 12px 48px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo mc" href="index.html">TAMAR.SO HOUSE</a>
+  <h1>ביטול מנוי</h1>
+  <p>חבל לנו שאת הולכת, ומבטיחות שזה פשוט. ממלאים כאן, ואנחנו מטפלות בכל השאר.</p>
+</header>
+
+<main class="box">
+  <form id="cf" novalidate>
+    <div class="row">
+      <div class="f"><label class="lbl" for="name">שם מלא</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div class="f"><label class="lbl" for="phone">טלפון</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+    </div>
+    <div class="f"><label class="lbl" for="email">המייל שאיתו נרשמת</label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+
+    <div class="f">
+      <span class="lbl">המסלול שלך</span>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="track" value="MEMBER" required><span>MEMBER</span></label>
+        <label class="chip"><input type="radio" name="track" value="VIP"><span>VIP</span></label>
+      </div>
+    </div>
+
+    <div class="f">
+      <span class="lbl">מה תרצי לעשות?</span>
+      <label class="opt"><input type="radio" name="type" value="לא להמשיך אחרי חצי השנה" required><b>לא להמשיך אחרי חצי השנה</b><small>החברות נמשכת עד סוף חצי השנה, ובסופה המנוי לא יתחדש.</small></label>
+      <label class="opt"><input type="radio" name="type" value="ביטול בתוך 14 יום מההצטרפות"><b>ביטול בתוך 14 יום מההצטרפות</b><small>הצטרפתי בשבועיים האחרונים ואני רוצה לבטל את החברות.</small></label>
+    </div>
+
+    <div class="note" id="n1">החברות שלך תימשך עד סוף חצי השנה, כולל כל התכנים והאירועים. התשלומים של חצי השנה ממשיכים כרגיל, ולאחר מכן לא יהיו חיובים נוספים.</div>
+    <div class="note" id="n2">נחזיר לך את מה ששילמת תוך 14 ימים, בניכוי דמי ביטול של 5% או 100 ₪, הנמוך מביניהם, לפי חוק הגנת הצרכן. הגישה לקהילה תיסגר עם הביטול.</div>
+
+    <div class="f"><label class="lbl" for="why">רוצה לספר לנו למה? (לא חובה)</label><textarea id="why" name="reason"></textarea></div>
+
+    <button class="btn" id="sb" type="submit">שליחת בקשת ביטול</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="fine">נאשר את קבלת הבקשה במייל, והחיוב ייפסק לא יאוחר מ-3 ימי עסקים. אפשר גם לבטל במייל <a href="mailto:ta.social.creative@gmail.com">ta.social.creative@gmail.com</a> או בוואטסאפ <a href="https://wa.me/972559789198">055-9789198</a>.</p>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <div class="ic">✓</div>
+    <h2>הבקשה התקבלה</h2>
+    <p id="dmsg"></p>
+    <p>שלחנו לך אישור במייל. אם הוא לא מגיע תוך כמה דקות, כדאי לבדוק בתיקיית הספאם.</p>
+    <span class="ref" id="ref"></span>
+  </div>
+</main>
+
+<footer><span class="mc" style="font-size:11px">© TAMAR.SO HOUSE 2026</span> · <a href="terms.html">תקנון ותנאי מנוי</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a> · <a href="cancel.html">ביטול מנוי</a></footer>
+
+<script>
+(function(){
+  var TO='ta.social.creative@gmail.com';
+  var f=document.getElementById('cf'),err=document.getElementById('err'),sb=document.getElementById('sb');
+  f.addEventListener('change',function(e){
+    if(e.target.name==='type'){
+      var v=e.target.value;
+      document.getElementById('n1').classList.toggle('on',v.indexOf('חצי')>-1);
+      document.getElementById('n2').classList.toggle('on',v.indexOf('14')>-1);
+    }
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';
+    var d=new FormData(f);
+    var name=(d.get('name')||'').trim(),phone=(d.get('phone')||'').trim(),email=(d.get('email')||'').trim();
+    if(!name||!phone){err.textContent='צריך למלא שם וטלפון.';return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='כתובת המייל לא נראית תקינה.';return}
+    if(!d.get('track')){err.textContent='בחרי את המסלול שלך.';return}
+    if(!d.get('type')){err.textContent='בחרי מה תרצי לעשות.';return}
+    var now=new Date(),ref='C-'+now.getFullYear().toString().slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+    var when=now.toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
+    var type=d.get('type');
+    var body={
+      'מספר בקשה':ref,'מועד הבקשה':when,'שם':name,'טלפון':phone,email:email,'מסלול':d.get('track'),'סוג ביטול':type,'סיבה':d.get('reason')||'-',
+      _subject:'בקשת ביטול מנוי '+ref+' · '+name,
+      _template:'table',_captcha:'false',
+      _autoresponse:'היי '+name+', קיבלנו את בקשת הביטול שלך ('+type+') ב-'+when+'. מספר הבקשה: '+ref+'. נטפל בה ונעדכן אותך, והחיוב ייפסק לא יאוחר מ-3 ימי עסקים. TAMAR.SO HOUSE'
+    };
+    sb.disabled=true;sb.textContent='שולחת...';
+    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(){
+        f.style.display='none';
+        document.getElementById('dmsg').textContent=type.indexOf('14')>-1
+          ?'נבטל את החברות ונחזיר לך את התשלום לפי התקנון. נעדכן אותך במייל כשהביטול יושלם.'
+          :'החברות שלך תימשך עד סוף חצי השנה, ובסופה המנוי לא יתחדש.';
+        document.getElementById('ref').textContent=ref;
+        document.getElementById('done').style.display='block';
+        window.scrollTo({top:0,behavior:'smooth'});
+      })
+      .catch(function(){
+        sb.disabled=false;sb.textContent='שליחת בקשת ביטול';
+        err.innerHTML='השליחה לא הצליחה. אפשר לבטל במייל <a href="mailto:'+TO+'?subject='+encodeURIComponent('בקשת ביטול מנוי')+'">'+TO+'</a> או בוואטסאפ 055-9789198.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
