@@ -353,19 +353,22 @@ function next(){var s=Q[cur];
  if(s.type==='terms'){if(!A.terms||!A.commit){el('qerr').textContent='צריך לאשר את שני הסעיפים';return}done();return}
  cur++;render()}
 
+function sendTrack(){try{if(!SHEET)return;fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({_form:'track','מזהה':A._id,'מסלול':A.track})}).catch(function(){})}catch(e){}}
 var SHEET='https://script.google.com/macros/s/AKfycbyiOCTAmDZGs7OmISb28E0xnZo3xtOyu5pGgAAnCD3wcZwn8PRPM3yeXa5IYqhwfv2T/exec';
 function send(){try{
  var L={name:'שם',ig:'אינסטגרם',age:'גיל',city:'עיר',address:'כתובת',role:'מה הכי מתאר אותך',interests:'תחומי עניין',clients:'לקוחות פעילים',challenge:'האתגר הגדול',goal:'בעוד חצי שנה',phone:'טלפון',email:'email',track:'מסלול'};
+ if(!A.track)A.track='טרם נבחר';
  var d={};
  Object.keys(L).forEach(function(k){var v=A[k];if(v===undefined||v===null)return;if(Array.isArray(v))v=v.join(', ');d[L[k]]=String(v)});
  d['מועד הבקשה']=new Date().toLocaleString('he-IL');
+ d['מזהה']=A._id||'';
  d['אישור תקנון']='אישרה את התקנון ותנאי המנוי, ואת החברות לחצי שנה ב-6 תשלומים (גרסת דצמבר 2026)';
  if(SHEET){var r={_form:'join'};Object.keys(d).forEach(function(k){if(k.charAt(0)!=='_')r[k]=d[k]});fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)}).catch(function(){});}
 }catch(e){}}
 var PAY={MEMBER:'https://pay.sumit.co.il/qqicun/19g3svt/19g3svu/payment/',VIP:'https://pay.sumit.co.il/qqicun/19g3smo/19g3smp/payment/'};
-function done(){el('qbar').style.width='100%';el('qstep').textContent='LAST STEP';el('qq').textContent='בחרי את המסלול שלך';el('qsub').textContent='חברות לחצי שנה ב-6 תשלומים חודשיים. בסוף התקופה את בוחרת אם להמשיך או לבטל בלחיצת כפתור.';el('qsub').hidden=false;el('qnext').style.display='none';el('qback').style.visibility='visible';cur=Q.length;
+function done(){if(!A._id){A._id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);send()}el('qbar').style.width='100%';el('qstep').textContent='LAST STEP';el('qq').textContent='בחרי את המסלול שלך';el('qsub').textContent='חברות לחצי שנה ב-6 תשלומים חודשיים. בסוף התקופה את בוחרת אם להמשיך או לבטל בלחיצת כפתור.';el('qsub').hidden=false;el('qnext').style.display='none';el('qback').style.visibility='visible';cur=Q.length;
  el('qopts').innerHTML='<div class="qz-pay"><a class="qz-plan" data-p="MEMBER" href="'+PAY.MEMBER+'" target="_blank" rel="noopener"><span class="mc">MEMBER</span><b>480 ₪</b><small>לחודש · כולל מע"מ</small><em>הקהילה המקצועית: הצעות עבודה, שיעורים, אירועים</em></a><a class="qz-plan vip" data-p="VIP" href="'+PAY.VIP+'" target="_blank" rel="noopener"><span class="mc">VIP</span><b>999 ₪</b><small>לחודש · כולל מע"מ</small><em>הכול ב-MEMBER, ועוד מנטורינג, ימי צילום ומאסטרמיינד</em></a></div>';
- el('qopts').querySelectorAll('.qz-plan').forEach(function(b){b.onclick=function(){A.track=b.getAttribute('data-p');send();thanks()}})}
+ el('qopts').querySelectorAll('.qz-plan').forEach(function(b){b.onclick=function(){A.track=b.getAttribute('data-p');sendTrack();thanks()}})}
 function thanks(){el('qstep').textContent='';el('qq').textContent='';el('qsub').hidden=true;el('qback').style.visibility='hidden';
  el('qopts').innerHTML='<div class="qz-done"><p class="big">welcome home</p>'+(PAY[A.track]?'<h2 class="qz-q" style="margin-top:10px">עמוד התשלום המאובטח נפתח בלשונית חדשה</h2><p class="qz-sub">במסלול '+A.track+'. אחרי שנעבור על הבקשה תקבלי מייל, ורק אז החיוב יתחיל.</p><a class="btn" href="'+PAY[A.track]+'" target="_blank" rel="noopener" style="display:inline-flex;margin-top:18px;text-decoration:none;color:#fff;border:1px solid rgba(233,201,204,.6);font-weight:500">לא נפתח? למעבר לתשלום</a>':'<h2 class="qz-q" style="margin-top:10px">כאן תעברי לתשלום המאובטח</h2><p class="qz-sub">במסלול '+A.track+'. אחרי שנעבור על הבקשה תקבלי מייל, ורק אז החיוב יתחיל.</p>')+'</div>'}
 el('qnext').onclick=next;el('qback').onclick=function(){if(cur>=Q.length){cur=Q.length-1;render();return}if(cur>0){cur--;render()}};el('qclose').onclick=close;
